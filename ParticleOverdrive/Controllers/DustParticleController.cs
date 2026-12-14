@@ -16,7 +16,7 @@ internal class DustParticleController : IInitializable
     {
         this.config = config;
         this.coroutineStarter = coroutineStarter;
-        dustParticlesName = environmentData == null ? "DustPS" : environmentData.environmentInfo.serializedName switch
+        dustParticlesName = environmentData == null ? "DustPS" : environmentData.environmentSerializedName switch
         {
             "BritneyEnvironment" => "DustBritney",
             _ => "DustPS"
@@ -35,7 +35,7 @@ internal class DustParticleController : IInitializable
     {
         yield return new WaitUntil(() =>
         {
-            dustPS = Object.FindObjectsOfType<ParticleSystem>().FirstOrDefault(p => p.name == dustParticlesName);
+            dustPS = Object.FindObjectsByType<ParticleSystem>(FindObjectsInactive.Exclude, FindObjectsSortMode.None).FirstOrDefault(p => p.name == dustParticlesName);
             return dustPS != null;
         });
         if (dustPS != null) dustPS.gameObject.SetActive(config.DustParticles);

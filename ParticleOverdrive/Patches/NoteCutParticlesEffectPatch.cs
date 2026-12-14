@@ -16,7 +16,7 @@ internal class NoteCutParticlesEffectPatch : IAffinity
     [AffinityPatch(typeof(NoteCutCoreEffectsSpawner), nameof(NoteCutCoreEffectsSpawner.Start))]
     public void Initialize(NoteCutCoreEffectsSpawner instance)
     {
-        var slashMainModule = instance._noteCutParticlesEffect._sparklesPSMainModule;
+        var slashMainModule = instance._noteCutParticlesEffect._sparklesPS.main;
         // default start size multiplier is 0.015
         //_log.Debug("slash startSizeMultiplier is: " + slashMain.startSizeMultiplier);
         slashMainModule.maxParticles = int.MaxValue;
@@ -31,7 +31,7 @@ internal class NoteCutParticlesEffectPatch : IAffinity
         explosionMainModule.startLifetimeMultiplier = config.ExplosionParticleLifetimeMultiplier * 0.6f;
         explosionMainModule.startSizeMultiplier = config.ExplosionParticleSizeMultiplier * 0.015f;
             
-        var coreMainModule = instance._noteCutParticlesEffect._explosionCorePSMainModule;
+        var coreMainModule = instance._noteCutParticlesEffect._explosionCorePS.main;
         if (!config.NoteCoreParticles)
         {
             coreMainModule.startLifetimeMultiplier = 0f;
